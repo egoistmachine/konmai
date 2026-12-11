@@ -25,6 +25,24 @@
             font-weight: 700;
         }
 
+        .scroll-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+            font-size: 16px;
+        }
+
+        .scroll-controls button {
+            padding: 8px 14px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .scroll-controls input {
+            width: 160px;
+        }
+
         iframe {
             width: 100%;
             max-width: 560px;
@@ -51,6 +69,14 @@
 	referrerpolicy="strict-origin-when-cross-origin" 
 	allowfullscreen>
 	</iframe>
+
+  <div class="scroll-controls" aria-label="自動スクロール設定">
+      <button id="scroll-toggle" type="button">自動スクロール開始</button>
+      <button id="scroll-reset" type="button">先頭へ戻る</button>
+      <label for="scroll-speed">速度</label>
+      <input id="scroll-speed" type="range" min="10" max="100" value="40" step="5">
+      <output id="scroll-speed-value" for="scroll-speed">40 px/秒</output>
+  </div>
 	
 <pre>
 金色の夢に舞う
@@ -116,4 +142,69 @@ Em       Cmaj9  D Em       Em       Cmaj9  D Em       Em        Cmaj9    D Em
 Em Cmaj9 D　　 Em
 </pre>
 
+<script>
+    const toggleButton = document.getElementById('scroll-toggle');
+    const resetButton = document.getElementById('scroll-reset');
+    const speedInput = document.getElementById('scroll-speed');
+    const speedOutput = document.getElementById('scroll-speed-value');
+
+    let scrollAnimationId = null;
+    let previousTimestamp = null;
+
+    function stopAutoScroll() {
+        if (scrollAnimationId !== null) {
+            cancelAnimationFrame(scrollAnimationId);
+            scrollAnimationId = null;
+        }
+        previousTimestamp = null;
+        toggleButton.textContent = '自動スクロール開始';
+        toggleButton.setAttribute('aria-pressed', 'false');
+    }
+
+    function scrollStep(timestamp) {
+        if (previousTimestamp === null) {
+            previousTimestamp = timestamp;
+        }
+
+        const elapsedSeconds = (timestamp - previousTimestamp) / 1000;
+        previousTimestamp = timestamp;
+        window.scrollBy(0, Number(speedInput.value) * elapsedSeconds);
+
+        const reachedBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight;
+
+        if (reachedBottom) {
+            stopAutoScroll();
+            return;
+        }
+
+        scrollAnimationId = requestAnimationFrame(scrollStep);
+    }
+
+    function startAutoScroll() {
+        previousTimestamp = null;
+        toggleButton.textContent = '自動スクロール停止';
+        toggleButton.setAttribute('aria-pressed', 'true');
+        scrollAnimationId = requestAnimationFrame(scrollStep);
+    }
+
+    toggleButton.addEventListener('click', () => {
+        if (scrollAnimationId === null) {
+            startAutoScroll();
+        } else {
+            stopAutoScroll();
+        }
+    });
+
+    resetButton.addEventListener('click', () => {
+        stopAutoScroll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    speedInput.addEventListener('input', () => {
+        speedOutput.value = `${speedInput.value} px/秒`;
+    });
+</script>
+
 </body>
+</html>
