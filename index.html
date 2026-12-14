@@ -14,51 +14,13 @@
             font-size: 100%;
         }
 
-        pre {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            font-size: clamp(16px, 0.5rem + 1vw, 22px);
-            line-height: 1.6;
-        }
-
-        pre strong {
-            font-weight: 700;
-        }
-
-        .scroll-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 16px 0;
-            font-size: 16px;
-        }
-
-        .scroll-controls button {
-            padding: 8px 14px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .scroll-controls input {
-            width: 160px;
-        }
-
-        iframe {
+            iframe {
             width: 100%;
             max-width: 560px;
             height: auto;
             aspect-ratio: 16 / 9;
         }
 
-        .lyrics {
-            font-family: monospace;
-            font-size: 16px;
-            white-space: pre;
-            line-height: 1.8;
-            letter-spacing; 0;
-            word-spacing: 0;
-            -webkit-text-size-adjust: none;
-        }
         </style>
 
 </head>
@@ -80,142 +42,6 @@
 	referrerpolicy="strict-origin-when-cross-origin" 
 	allowfullscreen>
 	</iframe>
-
-  <div class="scroll-controls" aria-label="自動スクロール設定">
-      <button id="scroll-toggle" type="button">自動スクロール開始</button>
-      <button id="scroll-reset" type="button">先頭へ戻る</button>
-      <label for="scroll-speed">速度</label>
-      <input id="scroll-speed" type="range" min="10" max="100" value="40" step="5">
-      <output id="scroll-speed-value" for="scroll-speed">40 px/秒</output>
-  </div>
-	
-<div class="lyrics">
-金色の夢に舞う
-
-作詞・作曲 AC-S1　編曲AC-B2　BPM=86	
-
-<strong>イントロ</strong>
-G　D　Cmaj9　D	  G　D　Dsus4　Cmaj9*630
-
-<strong>Aメロ</strong>
-G     D        Cmaj9    G  Cmaj9    G       Cmaj9   D
-扉がしまった あの日から     まだかまだかと 胸がさわぐ
-G        D          Cmaj9  G	Cmaj9 G    D
-まちの稲穂は　ゆらゆらと　君を待ってる
-
-<strong>Bメロ</strong>
-	G    G/Gb Em 	G  G/Gb Em 	G D  G	G  D     G
-今宵は		夢で鳴る	歌えよ　声合わせて
-
-<strong>Aメロ２</strong>
-	G        D       Cmaj9 G    Cmaj9   G          Cmaj9 D
-眩しい額縁　手をかざし	来たか来たかと　心はずむ
-G        D          Cmaj9        G	   Cmaj9 G     D
-乾きゆく風に　なびく紙垂（シデ）  君を待ってる
-
-<strong>Bメロ２</strong>
-	G G/Gb Em　　 G G/Gb Em              G D  G　 G D    Bm
-遠くで	   　きこえる            太鼓と　声合わせ
-
-<strong>サビ</strong>
-     Em      Cmaj9 D     Em  	   Em    Cmaj9 D       Em	
-さぁ ヨーイヤサー  空に向け      踊るヤッサ    練り合えば
-     Em      Cmaj9 D    Em  	Em    Cmaj9 D(2/4 *1)  Em(4/4 *2)
-あぁ ヨーイヤサー この大地	  踊るヤッサ    恵みあ     れ
-
-<strong>メロ３</strong>
-	G       D         Cmaj9  G	Cmaj9    G        Cmaj9  D
-歌よい竹うつ　石畳	いまかいまかと　息をのむ
-G       D         Cmaj9  G    Cmaj9 G     D
-宮のあかりは　煌々と      君を待ってる
-
-<strong>Cメロ</strong>
-	Cmaj9  D    Em   Cmaj9        D  Em   Cmaj9       G           Am        Cmaj9   D
-叶わぬ少女の夢	たくされた少年は　 男たちのゆく道を　強く踏みしめ
-
-<strong>サビ２</strong>
-	Em  Cmaj9      D         Em   	   Em  Cmaj9        D         Em
-己の力は　痩力（やせぢから）	束なる力は　藪力（やぶぢから）
- 	    Em      Cmaj9   D         Em  	  Em      Cmaj9   D          Em
-信じて　ともに　  突き上げろ	願い込めて　    突き上げろ
-
-<strong>サビ(ギターソロ)</strong>
-
-<strong>サビ</strong>
-		Em               Cmaj9 D      Em  	   Em       Cmaj9 D      Em	
-さぁ　ヨーイヤサー　空に向け      踊るヤッサ　練り合えば
- Em              Cmaj9 D      Em  	   Em       Cmaj9 D(2/4 *1)  Em(4/4 *2)
-あぁ　ヨーイヤサー　この大地	  踊るヤッサ　恵みあれ
-
-<strong>アウトロ</strong>
-Em       Cmaj9  D Em       Em       Cmaj9  D Em       Em        Cmaj9    D Em 
-あぁ　ヨーイヤサー　　  あぁ　ヨーイヤサー      あぁ　ヨーイヤサー
-Em Cmaj9 D　　 Em
-</div>
-
-<script>
-    const toggleButton = document.getElementById('scroll-toggle');
-    const resetButton = document.getElementById('scroll-reset');
-    const speedInput = document.getElementById('scroll-speed');
-    const speedOutput = document.getElementById('scroll-speed-value');
-
-    let scrollAnimationId = null;
-    let previousTimestamp = null;
-
-    function stopAutoScroll() {
-        if (scrollAnimationId !== null) {
-            cancelAnimationFrame(scrollAnimationId);
-            scrollAnimationId = null;
-        }
-        previousTimestamp = null;
-        toggleButton.textContent = '自動スクロール開始';
-        toggleButton.setAttribute('aria-pressed', 'false');
-    }
-
-    function scrollStep(timestamp) {
-        if (previousTimestamp === null) {
-            previousTimestamp = timestamp;
-        }
-
-        const elapsedSeconds = (timestamp - previousTimestamp) / 1000;
-        previousTimestamp = timestamp;
-        window.scrollBy(0, Number(speedInput.value) * elapsedSeconds);
-
-        const reachedBottom =
-            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight;
-
-        if (reachedBottom) {
-            stopAutoScroll();
-            return;
-        }
-
-        scrollAnimationId = requestAnimationFrame(scrollStep);
-    }
-
-    function startAutoScroll() {
-        previousTimestamp = null;
-        toggleButton.textContent = '自動スクロール停止';
-        toggleButton.setAttribute('aria-pressed', 'true');
-        scrollAnimationId = requestAnimationFrame(scrollStep);
-    }
-
-    toggleButton.addEventListener('click', () => {
-        if (scrollAnimationId === null) {
-            startAutoScroll();
-        } else {
-            stopAutoScroll();
-        }
-    });
-
-    resetButton.addEventListener('click', () => {
-        stopAutoScroll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    speedInput.addEventListener('input', () => {
-        speedOutput.value = `${speedInput.value} px/秒`;
-    });
-</script>
 
 </body>
 </html>
